@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F7F7"/>
+      <stop offset="100%" stop-color="#EFEFEF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="400" cy="380" r="120" fill="#E5E5E5"/>
+  <ellipse cx="400" cy="760" rx="240" ry="180" fill="#E5E5E5"/>
+  <text x="400" y="940" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" fill="#6B6B6B" letter-spacing="2">YOUR PHOTO</text>
+  <rect x="1" y="1" width="798" height="998" fill="none" stroke="#D4D4D4"/>
+</svg>

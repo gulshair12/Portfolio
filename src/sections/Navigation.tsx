@@ -1,183 +1,207 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+﻿import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { profile } from "../data/portfolio";
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-  { label: 'Principles', href: '#principles' },
-  { label: 'Contact', href: '#contact' },
+  { label: "Introduction", href: "#introduction" },
+  { label: "Stack", href: "#stack" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
 ];
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState("introduction");
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
+      setIsScrolled(window.scrollY > 10);
 
-      // Determine active section
-      const sections = navLinks.map(link => link.href.slice(1));
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 200) {
-            setActiveSection(section);
-            break;
+      const sections = [...navLinks.map((l) => l.href.slice(1)), "contact"];
+      let current = "introduction";
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140 && rect.bottom > 140) {
+            current = section;
           }
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen]);
+
+  // Close mobile menu when resizing to desktop
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   const scrollToSection = (href: string) => {
-    const element = document.getElementById(href.slice(1));
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const id = href.slice(1);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Move focus for accessibility (without causing scroll jump)
+      window.setTimeout(() => {
+        (el as HTMLElement).focus?.({ preventScroll: true });
+      }, 350);
     }
     setIsMobileMenuOpen(false);
   };
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{
-          y: isScrolled ? 0 : -100,
-          opacity: isScrolled ? 1 : 0
-        }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-        className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 py-4"
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        isScrolled || isMobileMenuOpen
+          ? "bg-white/95 backdrop-blur-sm border-b border-[#E5E5E5]"
+          : "bg-white/80 backdrop-blur-[2px]"
+      }`}
+    >
+      <nav
+        aria-label="Primary"
+        className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8"
       >
-        <div className="max-w-7xl mx-auto">
-          <div className="glass-strong rounded-2xl px-6 py-3 flex items-center justify-between">
-            {/* Logo */}
+        <div className="h-16 flex items-center justify-between gap-4">
+          <a
+            href="#introduction"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection("#introduction");
+            }}
+            className="text-[15px] font-semibold tracking-tight text-[#171717] hover:text-[#171717]"
+            aria-label={`${profile.name} — go to introduction`}
+          >
+            {profile.name}
+          </a>
+
+          {/* Desktop */}
+          <div className="hidden md:flex items-center gap-8">
+            <ul className="flex items-center gap-6">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(link.href);
+                      }}
+                      className={`nav-link ${isActive ? "nav-link-active" : ""}`}
+                      aria-current={isActive ? "true" : undefined}
+                    >
+                      <span className="relative inline-flex items-center gap-2">
+                        <span
+                          className={`inline-block w-1 h-1 rounded-full ${
+                            isActive ? "bg-[#B58A3A]" : "bg-transparent"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        {link.label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
             <a
-              href="#hero"
+              href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                scrollToSection("#contact");
               }}
-              className="text-xl font-bold text-gradient"
+              className="inline-flex items-center text-sm font-medium text-[#171717] px-3.5 py-2 border border-[#D4D4D4] rounded-md hover:border-[#B58A3A] hover:text-[#171717] transition-colors duration-200"
             >
-              Gulshair
+              Contact
             </a>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => scrollToSection(link.href)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors ${activeSection === link.href.slice(1)
-                      ? 'text-portfolio-indigo'
-                      : 'text-portfolio-muted hover:text-portfolio-text'
-                    }`}
-                >
-                  {link.label}
-                  {activeSection === link.href.slice(1) && (
-                    <motion.div
-                      layoutId="activeNav"
-                      className="absolute bottom-0 left-4 right-4 h-0.5 bg-portfolio-indigo rounded-full"
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-                    />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* CTA Button */}
-            <div className="hidden md:block">
-              <button
-                onClick={() => scrollToSection('#contact')}
-                className="px-4 py-2 rounded-lg bg-portfolio-indigo/10 text-portfolio-indigo text-sm font-medium hover:bg-portfolio-indigo/20 transition-colors"
-              >
-                Get In Touch
-              </button>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden w-10 h-10 rounded-lg bg-portfolio-surface flex items-center justify-center text-portfolio-text"
-            >
-              {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
-        </div>
-      </motion.nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 md:hidden"
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 text-[#171717] rounded-md hover:bg-[#F5F5F5] transition-colors"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-controls="mobile-nav"
+            aria-expanded={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen((v) => !v)}
           >
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-portfolio-bg/90 backdrop-blur-xl"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
+            {isMobileMenuOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
 
-            {/* Menu Content */}
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-              className="absolute right-0 top-0 bottom-0 w-80 max-w-full bg-portfolio-surface border-l border-portfolio-indigo/20 p-6 pt-20"
-            >
-              <div className="space-y-2">
-                {navLinks.map((link, index) => (
-                  <motion.button
-                    key={link.label}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05, duration: 0.3 }}
-                    onClick={() => scrollToSection(link.href)}
-                    className={`w-full text-left px-4 py-3 rounded-lg text-lg font-medium transition-colors ${activeSection === link.href.slice(1)
-                        ? 'bg-portfolio-indigo/10 text-portfolio-indigo'
-                        : 'text-portfolio-muted hover:text-portfolio-text hover:bg-portfolio-bg'
+        {/* Mobile menu */}
+        {isMobileMenuOpen && (
+          <div
+            id="mobile-nav"
+            className="md:hidden pb-5 pt-1 border-t border-[#E5E5E5]"
+          >
+            <ul className="flex flex-col gap-1 pt-3">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(link.href);
+                      }}
+                      className={`flex items-center gap-3 py-2.5 text-[15px] ${
+                        isActive ? "text-[#171717]" : "text-[#525252]"
                       }`}
-                  >
-                    {link.label}
-                  </motion.button>
-                ))}
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.3 }}
-                className="mt-8 pt-8 border-t border-portfolio-indigo/20"
-              >
-                <button
-                  onClick={() => scrollToSection('#contact')}
-                  className="w-full btn-primary"
+                      aria-current={isActive ? "true" : undefined}
+                    >
+                      <span
+                        className={`inline-block w-1 h-1 rounded-full ${
+                          isActive ? "bg-[#B58A3A]" : "bg-transparent"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+              <li className="pt-3 mt-2 border-t border-[#F0F0F0]">
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection("#contact");
+                  }}
+                  className="inline-flex items-center justify-center w-full text-[15px] font-medium text-[#171717] px-4 py-2.5 border border-[#D4D4D4] rounded-md hover:border-[#B58A3A]"
                 >
-                  Get In Touch
-                </button>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
         )}
-      </AnimatePresence>
-    </>
+      </nav>
+    </header>
   );
 };
 

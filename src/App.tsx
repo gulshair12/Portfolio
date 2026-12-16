@@ -1,35 +1,27 @@
-import { useEffect } from "react";
-import "./App.css";
+﻿import "./App.css";
 import Navigation from "./sections/Navigation";
 import Hero from "./sections/Hero";
-import About from "./sections/About";
-import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
+import Skills from "./sections/Skills";
 import Experience from "./sections/Experience";
-import EngineeringPrinciples from "./sections/EngineeringPrinciples";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 
 function App() {
-  useEffect(() => {
-    // Smooth scroll polyfill for older browsers
-    document.documentElement.style.scrollBehavior = "smooth";
-
-    return () => {
-      document.documentElement.style.scrollBehavior = "auto";
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen bg-portfolio-bg text-portfolio-text overflow-x-hidden">
+    <div className="min-h-screen bg-white text-[#171717] overflow-x-hidden">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-[#171717] focus:px-4 focus:py-2 focus:border focus:border-[#E5E5E5] focus:shadow-sm"
+      >
+        Skip to content
+      </a>
       <Navigation />
-      <main>
+      <main id="main-content">
         <Hero />
-        <About />
         <Skills />
-        <Experience />
         <Projects />
-        <EngineeringPrinciples />
+        <Experience />
         <Contact />
       </main>
       <Footer />
