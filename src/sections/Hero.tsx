@@ -1,5 +1,4 @@
-﻿import { ArrowDown } from "lucide-react";
-import { profile } from "../data/portfolio";
+﻿import { profile } from "../data/portfolio";
 
 const Hero = () => {
   return (
