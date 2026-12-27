@@ -11,7 +11,7 @@ const Hero = () => {
       <div className="container-shell">
         <div className="grid gap-10 lg:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-start">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium tracking-[0.14em] uppercase text-[#6B6B6B] mb-5">
+            <p className="text-sm font-medium tracking-[0.14em] uppercase text-[#B58A3A] mb-5">
               {profile.role}
             </p>
 
@@ -20,10 +20,9 @@ const Hero = () => {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#525252] max-w-2xl">
-              I build thoughtful, reliable web applications that put people
-              first. With 4+ years of experience, I turn complex ideas into
-              polished, scalable products that are easy to use and built to
-              last.
+              I build web apps that feel simple to use and stay solid
+              underneath. 4+ years working with React, Next.js, TypeScript and
+              Node.js
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -65,10 +64,10 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="w-full max-w-[420px] lg:max-w-none lg:justify-self-end">
-            <div className="aspect-[4/5] w-full overflow-hidden">
+          <div className="w-full max-w-[420px] lg:max-w-none lg:justify-self-end ">
+            <div className="aspect-[1/1] w-full overflow-hidden border rounded-lg">
               <img
-                src="/1740215248428.jpg"
+                src="/profile.jpeg"
                 alt={`Portrait of ${profile.name}`}
                 className="w-full h-full object-cover"
                 width={800}
